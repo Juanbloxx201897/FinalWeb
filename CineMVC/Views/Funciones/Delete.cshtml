@@ -1,0 +1,54 @@
+@model CineMVC.Models.Funcion
+
+@{
+    ViewData["Title"] = "Eliminar Función";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-danger">
+            <div class="card-header bg-danger text-white">
+                <h1 class="card-title mb-0">🗑️ Eliminar Función</h1>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <h5 class="alert-heading">⚠️ Advertencia</h5>
+                    <p class="mb-0">¿Está completamente seguro de que desea eliminar esta función? Esta acción no se puede deshacer.</p>
+                </div>
+
+                <div class="border rounded p-3 bg-light mb-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Película</h6>
+                            <p class="fs-5 fw-bold">🎬 @Model.Pelicula</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Sala</h6>
+                            <p class="fs-5 fw-bold">🎭 @Model.Sala</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="text-muted">Fecha y Hora</h6>
+                            <p class="fs-5 fw-bold">📅 @Model.FechaFuncion.ToString("dd/MM/yyyy HH:mm")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete" class="mb-0">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            🗑️ Sí, Eliminar Permanentemente
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">
+                            ❌ Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

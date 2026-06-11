@@ -1,0 +1,61 @@
+@model CineMVC.Models.Funcion
+
+@{
+    ViewData["Title"] = "Detalle de Función";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h1 class="card-title mb-0">👁️ Detalle de Función</h1>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Película</h5>
+                        <p class="fs-5 fw-bold">🎬 @Model.Pelicula</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Sala</h5>
+                        <p class="fs-5 fw-bold">🎭 @Model.Sala</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Fecha y Hora</h5>
+                        <p class="fs-5 fw-bold">📅 @Model.FechaFuncion.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Estado</h5>
+                        <p class="fs-5">
+                            @if (Model.Disponible)
+                            {
+                                <span class="badge bg-success fs-6">✅ Disponible</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger fs-6">❌ No disponible</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg">
+                        ✏️ Editar
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-lg">
+                        🗑️ Eliminar
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg">
+                        ⬅️ Volver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

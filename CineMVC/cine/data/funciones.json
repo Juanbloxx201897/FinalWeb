@@ -1,0 +1,7 @@
+[
+  { "Id": 1, "Pelicula": "Dune: Parte Dos",      "Sala": "Sala 1 - IMAX",     "FechaFuncion": "2026-06-15T19:30:00", "Disponible": true  },
+  { "Id": 2, "Pelicula": "Oppenheimer",          "Sala": "Sala 2 - Premium",  "FechaFuncion": "2026-06-15T21:00:00", "Disponible": true  },
+  { "Id": 3, "Pelicula": "Spider-Man: Beyond",   "Sala": "Sala 3 - 3D",       "FechaFuncion": "2026-06-16T17:00:00", "Disponible": false },
+  { "Id": 4, "Pelicula": "Avatar 3",             "Sala": "Sala 1 - IMAX",     "FechaFuncion": "2026-06-16T20:00:00", "Disponible": true  },
+  { "Id": 5, "Pelicula": "Mission Impossible 8", "Sala": "Sala 4 - Standard", "FechaFuncion": "2026-06-17T18:30:00", "Disponible": true  }
+]
