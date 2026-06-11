@@ -1,89 +1,20 @@
 @model CineMVC.Models.Funcion
 
-@{
-    ViewData["Title"] = "Editar Función";
-}
+<h2>Editar Función</h2>
 
-<div class="row justify-content-center">
-    <div class="col-lg-8">
-        <div class="card shadow-lg">
-            <div class="card-header bg-warning text-dark">
-                <h1 class="card-title mb-0">✏️ Editar Función</h1>
-            </div>
-            <div class="card-body">
-                <form asp-action="Edit" class="needs-validation" novalidate>
+<form asp-action="Edit">
 
-                    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Id" />
 
-                    <div class="mb-3">
-                        <label asp-for="Pelicula" class="form-label fw-bold"></label>
-                        <input asp-for="Pelicula" 
-                               class="form-control" 
-                               placeholder="Ej: Avengers Endgame"
-                               required />
-                        <span asp-validation-for="Pelicula" class="text-danger"></span>
-                    </div>
+    <input asp-for="Pelicula" class="form-control" />
+    <input asp-for="Sala" class="form-control" />
+    <input asp-for="FechaFuncion" type="datetime-local" class="form-control" />
+    <input asp-for="Disponible" type="checkbox" />
 
-                    <div class="mb-3">
-                        <label asp-for="Sala" class="form-label fw-bold"></label>
-                        <input asp-for="Sala" 
-                               class="form-control" 
-                               placeholder="Ej: Sala 1"
-                               required />
-                        <span asp-validation-for="Sala" class="text-danger"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="FechaFuncion" class="form-label fw-bold"></label>
-                        <input asp-for="FechaFuncion"
-                               type="datetime-local"
-                               class="form-control"
-                               required />
-                        <span asp-validation-for="FechaFuncion" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-check mb-4 p-3 bg-light rounded">
-                        <input asp-for="Disponible"
-                               class="form-check-input" />
-                        <label asp-for="Disponible"
-                               class="form-check-label fw-bold">¿Esta función está disponible?</label>
-                    </div>
-
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-warning btn-lg">
-                            ✏️ Actualizar Función
-                        </button>
-                        <a asp-action="Index" class="btn btn-secondary btn-lg">
-                            ❌ Cancelar
-                        </a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        (function () {
-            'use strict';
-            var forms = document.querySelectorAll('.needs-validation');
-            Array.prototype.slice.call(forms).forEach(function (form) {
-                form.addEventListener('submit', function (event) {
-                    if (!form.checkValidity()) {
-                        event.preventDefault();
-                        event.stopPropagation();
-                    }
-                    form.classList.add('was-validated');
-                }, false);
-            });
-        }());
-    </script>
-}
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Guardar Cambios
+    <button type="submit" class="btn btn-warning">
+        Guardar
     </button>
+
+    <a asp-action="Index">Volver</a>
 
 </form>

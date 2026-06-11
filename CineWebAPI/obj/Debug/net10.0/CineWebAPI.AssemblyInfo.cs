@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CineWebAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77ebdef47c51f27d75605351397cadc02b63c0dc")]
 [assembly: System.Reflection.AssemblyProductAttribute("CineWebAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CineWebAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

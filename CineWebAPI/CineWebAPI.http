@@ -1,4 +1,4 @@
-@CineWebAPI_HostAddress = http://localhost:5121
+@CineWebAPI_HostAddress = http://localhost:5157
 
 GET {{CineWebAPI_HostAddress}}/weatherforecast/
 Accept: application/json

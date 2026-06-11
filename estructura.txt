@@ -1,0 +1,29 @@
+    components
+    crear.html
+    css
+    data
+    detalle.html
+    editar.html
+    funciones.html
+    index.html
+    js
+    pages
+    README.md
+
+    cine/components:
+
+    cine/css:
+    styles.css
+
+    cine/data:
+    funciones.json
+
+    cine/js:
+    app.js
+    dashboard.js
+    data.js
+    detalle.js
+    form.js
+    funciones.js
+
+    cine/pages:

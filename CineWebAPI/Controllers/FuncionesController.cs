@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using CineWebAPI.Data;
 using CineWebAPI.Models;
 
 namespace CineWebAPI.Controllers;
@@ -10,182 +9,86 @@ namespace CineWebAPI.Controllers;
 public class FuncionesController : ControllerBase
 {
     private readonly CineContext _context;
-    private readonly ILogger<FuncionesController> _logger;
 
-    public FuncionesController(CineContext context, ILogger<FuncionesController> logger)
+    public FuncionesController(CineContext context)
     {
         _context = context;
-        _logger = logger;
     }
 
-    /// <summary>
-    /// Obtiene todas las funciones
-    /// </summary>
-    /// <returns>Lista de funciones</returns>
+    // =========================
+    // GET ALL
+    // =========================
     [HttpGet]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    public async Task<ActionResult<IEnumerable<Funcion>>> GetFunciones()
+    public async Task<IActionResult> GetAll()
     {
-        try
-        {
-            var funciones = await _context.Funciones.ToListAsync();
-            _logger.LogInformation("Se obtuvieron {Count} funciones", funciones.Count);
-            return Ok(funciones);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error al obtener funciones");
-            return StatusCode(500, new { mensaje = "Error interno del servidor" });
-        }
+        var funciones = await _context.Funciones.ToListAsync();
+        return Ok(funciones);
     }
 
-    /// <summary>
-    /// Obtiene una función por ID
-    /// </summary>
-    /// <param name="id">ID de la función</param>
-    /// <returns>La función solicitada</returns>
+    // =========================
+    // GET BY ID
+    // =========================
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<Funcion>> GetFuncion(int id)
+    public async Task<IActionResult> GetById(int id)
     {
-        try
-        {
-            var funcion = await _context.Funciones.FindAsync(id);
+        var funcion = await _context.Funciones.FindAsync(id);
 
-            if (funcion == null)
-            {
-                _logger.LogWarning("Función con ID {Id} no encontrada", id);
-                return NotFound(new { mensaje = "Función no encontrada" });
-            }
+        if (funcion == null)
+            return NotFound(new { message = "Función no encontrada" });
 
-            return Ok(funcion);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error al obtener función con ID {Id}", id);
-            return StatusCode(500, new { mensaje = "Error interno del servidor" });
-        }
+        return Ok(funcion);
     }
 
-    /// <summary>
-    /// Obtiene funciones disponibles
-    /// </summary>
-    /// <returns>Lista de funciones disponibles</returns>
-    [HttpGet("disponibles")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    public async Task<ActionResult<IEnumerable<Funcion>>> GetFuncionesDisponibles()
-    {
-        try
-        {
-            var funciones = await _context.Funciones
-                .Where(f => f.Disponible)
-                .ToListAsync();
-            return Ok(funciones);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error al obtener funciones disponibles");
-            return StatusCode(500, new { mensaje = "Error interno del servidor" });
-        }
-    }
-
-    /// <summary>
-    /// Crea una nueva función
-    /// </summary>
-    /// <param name="funcion">Datos de la función a crear</param>
-    /// <returns>La función creada</returns>
+    // =========================
+    // CREATE
+    // =========================
     [HttpPost]
-    [ProducesResponseType(StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<Funcion>> CreateFuncion([FromBody] Funcion funcion)
+    public async Task<IActionResult> Create([FromBody] Funcion funcion)
     {
-        try
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+        if (funcion == null)
+            return BadRequest();
 
-            _context.Funciones.Add(funcion);
-            await _context.SaveChangesAsync();
+        _context.Funciones.Add(funcion);
+        await _context.SaveChangesAsync();
 
-            _logger.LogInformation("Función creada con ID {Id}", funcion.Id);
-            return CreatedAtAction(nameof(GetFuncion), new { id = funcion.Id }, funcion);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error al crear función");
-            return StatusCode(500, new { mensaje = "Error interno del servidor" });
-        }
+        return Ok(funcion);
     }
 
-    /// <summary>
-    /// Actualiza una función existente
-    /// </summary>
-    /// <param name="id">ID de la función</param>
-    /// <param name="funcion">Datos actualizados</param>
-    /// <returns>Sin contenido</returns>
+    // =========================
+    // UPDATE
+    // =========================
     [HttpPut("{id}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> UpdateFuncion(int id, [FromBody] Funcion funcion)
+    public async Task<IActionResult> Update(int id, [FromBody] Funcion updated)
     {
-        try
-        {
-            if (id != funcion.Id)
-                return BadRequest(new { mensaje = "El ID no coincide" });
+        var funcion = await _context.Funciones.FindAsync(id);
 
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+        if (funcion == null)
+            return NotFound(new { message = "Función no encontrada" });
 
-            var funcionExistente = await _context.Funciones.FindAsync(id);
-            if (funcionExistente == null)
-                return NotFound(new { mensaje = "Función no encontrada" });
+        funcion.Pelicula = updated.Pelicula;
+        funcion.Sala = updated.Sala;
+        funcion.FechaFuncion = updated.FechaFuncion;
+        funcion.Disponible = updated.Disponible;
 
-            funcionExistente.Pelicula = funcion.Pelicula;
-            funcionExistente.Sala = funcion.Sala;
-            funcionExistente.FechaFuncion = funcion.FechaFuncion;
-            funcionExistente.Disponible = funcion.Disponible;
+        await _context.SaveChangesAsync();
 
-            _context.Funciones.Update(funcionExistente);
-            await _context.SaveChangesAsync();
-
-            _logger.LogInformation("Función con ID {Id} actualizada", id);
-            return NoContent();
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error al actualizar función con ID {Id}", id);
-            return StatusCode(500, new { mensaje = "Error interno del servidor" });
-        }
+        return Ok(funcion);
     }
 
-    /// <summary>
-    /// Elimina una función
-    /// </summary>
-    /// <param name="id">ID de la función a eliminar</param>
-    /// <returns>Sin contenido</returns>
+    // =========================
+    // DELETE
+    // =========================
     [HttpDelete("{id}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> DeleteFuncion(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        try
-        {
-            var funcion = await _context.Funciones.FindAsync(id);
-            if (funcion == null)
-                return NotFound(new { mensaje = "Función no encontrada" });
+        var funcion = await _context.Funciones.FindAsync(id);
 
-            _context.Funciones.Remove(funcion);
-            await _context.SaveChangesAsync();
+        if (funcion == null)
+            return NotFound(new { message = "Función no encontrada" });
 
-            _logger.LogInformation("Función con ID {Id} eliminada", id);
-            return NoContent();
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error al eliminar función con ID {Id}", id);
-            return StatusCode(500, new { mensaje = "Error interno del servidor" });
-        }
+        _context.Funciones.Remove(funcion);
+        await _context.SaveChangesAsync();
+
+        return Ok(new { message = "Eliminado correctamente" });
     }
 }
