@@ -1,0 +1,51 @@
+# Archivos compilados
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Archivos de usuario de Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Carpetas de Visual Studio
+.vs/
+.vscode/
+
+# Archivos de base de datos SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Carpeta de paquetes NuGet
+.nuget/
+
+# Carpeta de herramientas
+tools/
+
+# Archivos temporales
+*.tmp
+*.temp
+.DS_Store
+
+# Archivos de configuración local
+appsettings.Development.json.local
+appsettings.Production.json.local
+
+# Logs
+logs/
+*.log
+
+# Directorios de salida de la compilación
+publish/
+PublishProfiles/
+
+# Archivos de la carpeta node_modules (si se usa)
+node_modules/
+
+# Archivo de bloqueo de paquetes
+package-lock.json
+yarn.lock
